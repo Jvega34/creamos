@@ -4,7 +4,17 @@
 # El sitio sigue siendo Jekyll: cada "Guardar" del panel es un commit en
 # main y Cloud Build publica solo en unos minutos.
 #
-# - media:
+# - media: carpetas donde el panel guarda imágenes y PDF.
+# - settings.content.merge: conserva los datos de un archivo que no estén
+#   declarados aquí como campo.
+# - content: lo que aparece en el menú lateral del panel.
+#
+# Tipos de bloque de las páginas (campo `bloques`): si se añade uno aquí,
+# hay que dibujarlo en _includes/bloque.html y darle estilo en
+# assets/main.scss (sección 17).
+# =====================================================================
+
+media:
   - name: imagenes
     label: Imágenes
     input: assets/img
