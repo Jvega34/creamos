@@ -4,17 +4,7 @@
 # El sitio sigue siendo Jekyll: cada "Guardar" del panel es un commit en
 # main y Cloud Build publica solo en unos minutos.
 #
-# - media: carpetas donde el panel guarda imágenes y PDF.
-# - settings.content.merge: conserva los datos de un archivo que no estén
-#   declarados aquí como campo.
-# - content: lo que aparece en el menú lateral del panel.
-#
-# Tipos de bloque de las páginas (campo `bloques`): si se añade uno aquí,
-# hay que dibujarlo en _includes/bloque.html y darle estilo en
-# assets/main.scss (sección 17).
-# =====================================================================
-
-media:
+# - media:
   - name: imagenes
     label: Imágenes
     input: assets/img
@@ -68,7 +58,7 @@ content:
         required: true
       - name: date
         label: Fecha de publicación
-        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        description: 'Ojo: la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
         type: date
         required: true
         options:
@@ -150,7 +140,7 @@ content:
         required: true
       - name: date
         label: Fecha de publicación
-        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        description: Fecha que se muestra junto a la entrada.
         type: date
         required: true
         options:
@@ -227,7 +217,7 @@ content:
         required: true
       - name: date
         label: Fecha de publicación
-        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        description: Fecha que se muestra junto a la entrada.
         type: date
         required: true
         options:
