@@ -33,7 +33,14 @@ layout: default
   <hr class="double-divider">
 
   <div class="post-content main-article">
+    {%- comment -%} El estilo propio de cada colección lo pone la plantilla, así el texto de la entrada es Markdown limpio y editable desde el panel. {%- endcomment -%}
+    {% if page.collection == "cacareos" %}
+    <div class="post-content is-cacareo">{{ content }}</div>
+    {% elsif page.collection == "notas" %}
+    <div class="post-content notas-content">{{ content }}</div>
+    {% else %}
     {{ content }}
+    {% endif %}
   </div>
 
   <section class="post-comments" style="margin-top: 50px;">

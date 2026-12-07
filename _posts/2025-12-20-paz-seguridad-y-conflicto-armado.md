@@ -44,5 +44,3 @@ La apuesta por el diálogo ha permitido aliviar la tensión en ciertas regiones,
 <hr class="light-divider">
 
 *¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!*
-
-{% include comments.html %}

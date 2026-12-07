@@ -1,0 +1,15 @@
+menu:
+  - titulo: Inicio
+    url: /
+  - titulo: Publicaciones
+    submenu:
+      - titulo: Análisis de Coyuntura
+        url: /coyuntura
+      - titulo: Notas, Crónicas y Opinión
+        url: /notas
+  - titulo: Cacareos
+    url: /cacareos
+  - titulo: Plan de Gobierno
+    url: /sintesis-plan-de-gobierno/
+  - titulo: Nosotros
+    url: /quienes-somos

@@ -54,5 +54,3 @@ La salud es un derecho. Por respeto a quienes cuidan la vida, a quienes sostiene
 <hr class="light-divider">
 
 *Las y los trabajadores de la salud estamos con Iván Cepeda. ¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!*
-
-{% include comments.html %}

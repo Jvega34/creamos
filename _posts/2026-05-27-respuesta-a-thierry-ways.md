@@ -57,5 +57,3 @@ Nunca ha existido una debacle institucional ni se ha vulnerado el equilibrio de 
 > <hr class="light-divider">
 
 *¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!*
-
-{% include comments.html %}

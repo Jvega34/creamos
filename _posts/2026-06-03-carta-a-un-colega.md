@@ -51,5 +51,3 @@ Te la juegas por la salud de los colombianos. Te la juegas por la dignidad del t
 *Atentamente*
 
 *Un médico por la vida*
-
-{% include comments.html %}

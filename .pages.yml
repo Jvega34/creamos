@@ -1,0 +1,554 @@
+# =====================================================================
+# PANEL DE EDICIÓN DE CREAMOS (Pages CMS · https://app.pagescms.org)
+# Este archivo le dice al panel qué se puede editar y con qué campos.
+# El sitio sigue siendo Jekyll: cada "Guardar" del panel es un commit en
+# main y Cloud Build publica solo en unos minutos.
+#
+# - media: carpetas donde el panel guarda imágenes y PDF.
+# - settings.content.merge: conserva los datos de un archivo que no estén
+#   declarados aquí como campo.
+# - content: lo que aparece en el menú lateral del panel.
+#
+# Tipos de bloque de las páginas (campo `bloques`): si se añade uno aquí,
+# hay que dibujarlo en _includes/bloque.html y darle estilo en
+# assets/main.scss (sección 17).
+# =====================================================================
+
+media:
+  - name: imagenes
+    label: Imágenes
+    input: assets/img
+    output: /assets/img
+    categories:
+      - image
+    rename: safe
+  - name: documentos
+    label: Documentos (PDF)
+    input: assets/pdfs
+    output: /assets/pdfs
+    extensions:
+      - pdf
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: entradas
+    label: Análisis de coyuntura
+    icon: News01
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields:
+        - title
+        - date
+        - author
+      primary: title
+      sort:
+        - date
+        - title
+      search:
+        - title
+        - tags
+        - author
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Autor o autora
+        type: string
+      - name: category
+        type: string
+        hidden: true
+        default: coyuntura
+      - name: tags
+        label: Temas
+        description: 'Palabras clave (por ejemplo: Salud, Reforma). Con ellas se arma la página Temas.'
+        type: string
+        list: true
+      - name: description
+        label: Resumen
+        description: Una o dos frases. Sale en los listados del sitio y en la vista previa del enlace en WhatsApp y redes.
+        type: text
+      - name: image
+        label: Imagen de portada
+        description: Sube la foto o el cartel tal como lo tengas (JPG o PNG). El sitio prepara solo la versión para WhatsApp y redes.
+        type: image
+        options:
+          media: imagenes
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          maxsize: 6MB
+      - name: cover
+        label: Imagen distinta dentro de la página (opcional)
+        description: Solo si quieres que en la página se vea una imagen diferente a la de portada. Normalmente se deja vacío.
+        type: image
+        options:
+          media: imagenes
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          maxsize: 6MB
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          media: imagenes
+  - name: notas
+    label: Notas, crónicas y opinión
+    icon: Note01
+    type: collection
+    path: _notas
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields:
+        - title
+        - date
+        - author
+      primary: title
+      sort:
+        - date
+        - title
+      search:
+        - title
+        - author
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Autor o autora
+        type: string
+      - name: description
+        label: Resumen
+        description: Una o dos frases. Sale en los listados del sitio y en la vista previa del enlace en WhatsApp y redes.
+        type: text
+      - name: image
+        label: Imagen de portada
+        description: Sube la foto o el cartel tal como lo tengas (JPG o PNG). El sitio prepara solo la versión para WhatsApp y redes.
+        type: image
+        options:
+          media: imagenes
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          maxsize: 6MB
+      - name: cover
+        label: Imagen distinta dentro de la página (opcional)
+        description: Solo si quieres que en la página se vea una imagen diferente a la de portada. Normalmente se deja vacío.
+        type: image
+        options:
+          media: imagenes
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          maxsize: 6MB
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          media: imagenes
+  - name: cacareos
+    label: Cacareos
+    icon: Megaphone01
+    type: collection
+    path: _cacareos
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields:
+        - number
+        - title
+        - date
+      primary: title
+      sort:
+        - date
+        - title
+      search:
+        - title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: number
+        label: Número del cacareo
+        description: Por ejemplo 9, o 7.1 si es una entrega dentro de una serie.
+        type: string
+        required: true
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        description: 'Ojo: en Análisis de coyuntura la fecha forma parte del enlace. Si se cambia después de publicar, los enlaces ya compartidos dejan de funcionar.'
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: description
+        label: Resumen
+        description: Una o dos frases. Sale en los listados del sitio y en la vista previa del enlace en WhatsApp y redes.
+        type: text
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          media: imagenes
+  - name: paginas
+    label: Páginas
+    icon: File01
+    type: collection
+    path: _paginas
+    filename: '{primary}.md'
+    view:
+      fields:
+        - title
+      primary: title
+    fields:
+      - name: title
+        label: Nombre de la página
+        description: 'Con este nombre se forma la dirección: «Quiénes Somos» queda en creamoscolombia.org/quienes-somos. Para que aparezca en el menú hay que añadirla en Sitio > Menú.'
+        type: string
+        required: true
+      - name: etiqueta
+        label: Etiqueta sobre el titular (opcional)
+        type: string
+      - name: titular
+        label: Titular grande
+        description: Si se deja vacío se usa el nombre de la página.
+        type: string
+      - name: descripcion
+        label: Frase bajo el titular (opcional)
+        type: text
+      - name: image
+        label: Imagen para WhatsApp y redes (opcional)
+        description: Si se deja vacía se usa el logo de Creamos.
+        type: image
+        options:
+          media: imagenes
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          maxsize: 6MB
+      - name: bloques
+        label: Contenido de la página
+        description: 'Añade bloques y ordénalos. Cada bloque es una pieza: un texto, una imagen, una cita, cifras, un video…'
+        type: block
+        list: true
+        blockKey: tipo
+        blocks:
+          - name: texto
+            label: Texto
+            fields:
+              - name: texto
+                label: Texto
+                description: Admite títulos, negritas, listas, enlaces y tablas.
+                type: rich-text
+                options:
+                  media: imagenes
+          - name: entradilla
+            label: Texto de entrada (letra más grande)
+            fields:
+              - name: texto
+                label: Texto
+                type: rich-text
+                options:
+                  media: false
+          - name: imagen
+            label: Imagen con pie
+            fields:
+              - name: imagen
+                label: Imagen
+                type: image
+                required: true
+                options:
+                  media: imagenes
+                  maxsize: 6MB
+              - name: pie
+                label: Pie de foto (opcional)
+                type: string
+              - name: descripcion
+                label: Descripción para lectores de pantalla
+                type: string
+              - name: tamano
+                label: Tamaño
+                type: select
+                default: completa
+                options:
+                  values:
+                    - value: completa
+                      label: Ancho completo
+                    - value: mediana
+                      label: Mediana, centrada
+          - name: galeria
+            label: Galería de imágenes
+            fields:
+              - name: titulo
+                label: Título (opcional)
+                type: string
+              - name: imagenes
+                label: Imágenes
+                type: image
+                options:
+                  media: imagenes
+                  multiple: true
+                  maxsize: 6MB
+              - name: columnas
+                label: Columnas
+                type: select
+                default: '3'
+                options:
+                  values:
+                    - '2'
+                    - '3'
+                    - '4'
+              - name: pie
+                label: Pie de la galería (opcional)
+                type: string
+          - name: cita
+            label: Cita destacada
+            fields:
+              - name: texto
+                label: Cita
+                type: text
+                required: true
+              - name: autor
+                label: Autor o fuente (opcional)
+                type: string
+          - name: cifras
+            label: Cifras destacadas
+            fields:
+              - name: titulo
+                label: Título (opcional)
+                type: string
+              - name: cifras
+                label: Cifras
+                type: object
+                list: true
+                fields:
+                  - name: valor
+                    label: Cifra
+                    description: Por ejemplo 55%, 2.5 min o 1.200
+                    type: string
+                    required: true
+                  - name: titulo
+                    label: Qué mide
+                    type: string
+                  - name: descripcion
+                    label: Explicación corta
+                    type: string
+              - name: fuente
+                label: Fuente de los datos (opcional)
+                type: string
+          - name: boton
+            label: Botón con enlace
+            fields:
+              - name: texto
+                label: Texto del botón
+                type: string
+                required: true
+              - name: url
+                label: Enlace
+                description: Dirección completa (https://…) o una página del sitio (/cacareos).
+                type: string
+                required: true
+              - name: estilo
+                label: Estilo
+                type: select
+                default: principal
+                options:
+                  values:
+                    - value: principal
+                      label: Relleno morado
+                    - value: secundario
+                      label: Solo borde
+          - name: video
+            label: Video de YouTube
+            fields:
+              - name: url
+                label: Enlace del video
+                description: Pega el enlace de YouTube tal como lo compartes.
+                type: string
+                required: true
+              - name: titulo
+                label: Título o pie (opcional)
+                type: string
+          - name: documento
+            label: Documento PDF
+            fields:
+              - name: titulo
+                label: Título (opcional)
+                type: string
+              - name: archivo
+                label: Archivo PDF
+                type: file
+                required: true
+                options:
+                  media: documentos
+                  extensions:
+                    - pdf
+              - name: solo_descarga
+                label: Mostrar solo los botones, sin el visor
+                type: boolean
+          - name: separador
+            label: Línea separadora
+            fields:
+              - name: estilo
+                label: Estilo
+                type: select
+                default: fino
+                options:
+                  values:
+                    - value: fino
+                      label: Línea fina
+                    - value: doble
+                      label: Línea doble amarilla
+          - name: firma
+            label: Firma o cierre centrado
+            fields:
+              - name: texto
+                label: Texto
+                type: string
+                required: true
+  - name: sitio
+    label: Sitio
+    icon: Settings01
+    type: group
+    items:
+      - name: inicio
+        label: Portada (Inicio)
+        type: file
+        path: _data/inicio.yml
+        fields:
+          - name: entradas_titulo
+            label: Título de la lista de entradas
+            type: string
+          - name: entradas_cantidad
+            label: Cuántas entradas mostrar
+            type: number
+          - name: entradas_enlace
+            label: Texto del enlace de cada entrada
+            type: string
+          - name: cifras_titulo
+            label: Título del recuadro de cifras
+            type: string
+          - name: cifras
+            label: Cifras de la portada
+            description: Si se borran todas, el recuadro desaparece.
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Qué mide
+                type: string
+              - name: valor
+                label: Cifra
+                type: string
+              - name: descripcion
+                label: Explicación corta
+                type: string
+          - name: cacareos_titulo
+            label: Título de la columna de cacareos
+            type: string
+          - name: cacareos_cantidad
+            label: Cuántos cacareos mostrar
+            type: number
+          - name: cacareos_enlace
+            label: Texto del enlace al historial
+            type: string
+      - name: menu
+        label: Menú
+        type: file
+        path: _data/navegacion.yml
+        fields:
+          - name: menu
+            label: Elementos del menú
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Texto
+                type: string
+                required: true
+              - name: url
+                label: Enlace
+                description: Por ejemplo /cacareos. Se deja vacío si el elemento solo despliega un submenú.
+                type: string
+              - name: submenu
+                label: Submenú (opcional)
+                type: object
+                list: true
+                fields:
+                  - name: titulo
+                    label: Texto
+                    type: string
+                    required: true
+                  - name: url
+                    label: Enlace
+                    type: string
+                    required: true
+      - name: textos
+        label: Lema y pie de página
+        type: file
+        path: _data/sitio.yml
+        fields:
+          - name: lema
+            label: Lema bajo el logo
+            type: string
+          - name: pie_derechos
+            label: Pie de página, primera línea
+            description: El año se pone solo.
+            type: string
+          - name: pie_frase
+            label: Pie de página, frase final
+            type: string
+

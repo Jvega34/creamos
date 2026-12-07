@@ -40,5 +40,3 @@ La tecnología debe estar al servicio de la vida y de la construcción de una na
 <hr class="light-divider">
 
 *¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!*
-
-{% include comments.html %}

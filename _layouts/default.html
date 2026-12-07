@@ -19,21 +19,25 @@
             <a href="/">
                 <img src="/assets/img/fondoClaro.png" alt="Logo Creamos" class="header-logo">
             </a>
-            <p class="tagline">¡Creer, crear poder popular!</p>
+            <p class="tagline">{{ site.data.sitio.lema }}</p>
         </header>
 
         <nav class="main-nav">
-            <a href="/">Inicio</a>
+            {%- comment -%} El menú se edita en _data/navegacion.yml (panel: Sitio > Menú). {%- endcomment -%}
+            {% for item in site.data.navegacion.menu %}
+            {% if item.submenu and item.submenu.size > 0 %}
             <div class="dropdown">
-                <a href="#" class="dropbtn">Publicaciones ▼</a>
+                <a href="{{ item.url | default: '#' }}" class="dropbtn">{{ item.titulo }} ▼</a>
                 <div class="dropdown-content">
-                    <a href="/coyuntura">Análisis de Coyuntura</a>
-                    <a href="/notas">Notas, Crónicas y Opinión</a>
+                    {% for sub in item.submenu %}
+                    <a href="{{ sub.url }}">{{ sub.titulo }}</a>
+                    {% endfor %}
                 </div>
             </div>
-            <a href="/cacareos">Cacareos</a>
-            <a href="/sintesis-plan-de-gobierno/">Plan de Gobierno</a>
-            <a href="/quienes-somos">Nosotros</a>
+            {% else %}
+            <a href="{{ item.url }}">{{ item.titulo }}</a>
+            {% endif %}
+            {% endfor %}
         </nav>
 
         <main class="content-area">
@@ -41,8 +45,8 @@
         </main>
 
         <footer class="main-footer">
-            <p>&copy; 2026 Creamos - Soberanía y Libertad</p>
-            <p style="font-family: 'Playfair Display', serif; font-style: italic;">"¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!"</p>
+            <p>&copy; {{ site.time | date: "%Y" }} {{ site.data.sitio.pie_derechos }}</p>
+            <p style="font-family: 'Playfair Display', serif; font-style: italic;">{{ site.data.sitio.pie_frase }}</p>
         </footer>
     </div>
 </body>

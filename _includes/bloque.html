@@ -1,0 +1,85 @@
+{%- comment -%}
+  Dibuja un bloque de página según su `tipo`. Para crear un tipo nuevo:
+  1) añadir un `when` aquí, 2) sus estilos en assets/main.scss (sección 17),
+  3) declararlo en .pages.yml (componente `bloques`).
+{%- endcomment -%}
+{%- assign b = include.bloque -%}
+{%- case b.tipo -%}
+
+{%- when "texto" -%}
+<div class="bloque bloque-texto">{{ b.texto | markdownify }}</div>
+
+{%- when "entradilla" -%}
+<div class="bloque bloque-entradilla lead-text">{{ b.texto | markdownify }}</div>
+
+{%- when "imagen" -%}
+<figure class="bloque figura">
+  <img src="{{ b.imagen | relative_url }}" alt="{{ b.descripcion | default: b.pie | strip_html | escape }}" loading="lazy"{% if b.tamano == "mediana" %} class="medium-image"{% endif %}>
+  {% if b.pie %}<figcaption>{{ b.pie }}</figcaption>{% endif %}
+</figure>
+
+{%- when "galeria" -%}
+<div class="bloque bloque-galeria">
+  {% if b.titulo %}<h3>{{ b.titulo }}</h3>{% endif %}
+  <div class="galeria-rejilla{% if b.columnas %} columnas-{{ b.columnas }}{% endif %}">
+    {% for imagen in b.imagenes %}
+    <a href="{{ imagen | relative_url }}" target="_blank" rel="noopener"><img src="{{ imagen | relative_url }}" alt="{{ b.titulo | default: page.title | escape }} ({{ forloop.index }})" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  {% if b.pie %}<p class="galeria-pie">{{ b.pie }}</p>{% endif %}
+</div>
+
+{%- when "cita" -%}
+<blockquote class="bloque bloque-cita">
+  <p>{{ b.texto }}</p>
+  {% if b.autor %}<cite>{{ b.autor }}</cite>{% endif %}
+</blockquote>
+
+{%- when "cifras" -%}
+<div class="bloque bloque-cifras">
+  {% if b.titulo %}<h3>{{ b.titulo }}</h3>{% endif %}
+  <div class="data-dashboard">
+    {% for cifra in b.cifras %}
+    <div class="data-card">
+      {% if cifra.titulo %}<h4>{{ cifra.titulo }}</h4>{% endif %}
+      <div class="data-value">{{ cifra.valor }}</div>
+      {% if cifra.descripcion %}<p>{{ cifra.descripcion }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if b.fuente %}<p class="cifras-fuente">Fuente: {{ b.fuente }}</p>{% endif %}
+</div>
+
+{%- when "boton" -%}
+<p class="bloque bloque-boton"><a class="boton{% if b.estilo == "secundario" %} boton-secundario{% endif %}" href="{{ b.url }}">{{ b.texto }}</a></p>
+
+{%- when "video" -%}
+{%- assign vid = b.url | split: "v=" | last | split: "&" | first -%}
+{%- if b.url contains "youtu.be/" -%}{%- assign vid = b.url | split: "youtu.be/" | last | split: "?" | first -%}{%- endif -%}
+{%- if b.url contains "/shorts/" -%}{%- assign vid = b.url | split: "/shorts/" | last | split: "?" | first -%}{%- endif -%}
+<figure class="bloque bloque-video">
+  <div class="video-marco">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ vid }}" title="{{ b.titulo | default: 'Video' | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  {% if b.titulo %}<figcaption>{{ b.titulo }}</figcaption>{% endif %}
+</figure>
+
+{%- when "documento" -%}
+<div class="bloque bloque-documento">
+  {% if b.titulo %}<h3>{{ b.titulo }}</h3>{% endif %}
+  <p class="documento-acciones">
+    <a class="boton" href="{{ b.archivo | relative_url }}" download>Descargar PDF</a>
+    <a class="boton boton-secundario" href="{{ b.archivo | relative_url }}" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+  </p>
+  {% unless b.solo_descarga %}
+  <iframe class="documento-visor" src="{{ b.archivo | relative_url }}" title="{{ b.titulo | default: 'Documento' | escape }}" loading="lazy"></iframe>
+  {% endunless %}
+</div>
+
+{%- when "separador" -%}
+<hr class="{% if b.estilo == "doble" %}double-divider{% else %}light-divider{% endif %}">
+
+{%- when "firma" -%}
+<div class="bloque bloque-firma post-meta">{{ b.texto }}</div>
+
+{%- endcase -%}

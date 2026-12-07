@@ -31,5 +31,3 @@ Aunque sé que en primera vuelta pudieron votar por Abelardo, se porque los cono
 Abelardo nos convenció con que todos los políticos son iguales, pero el es el que es igual que todos, se ganó sus corazones a partir del odio. Los invito a darle una oportunidad a esa persona que a pesar de todo el mal que le han hecho no ha dejado de amar a su prójimo, que a pesar de todo lo que le dicen siempre tiene una sonrisa y mucha serenidad para resolver los problemas.
 
 Eso es lo que quiero para mi país. IVAN PRESIDENTE. Y un abrazo así no los logre convencer.
-
-{% include comments.html %}

@@ -1,0 +1,14 @@
+entradas_titulo: "ÚLTIMAS ENTRADAS"
+entradas_cantidad: 3
+entradas_enlace: "Leer investigación completa"
+cifras_titulo: "Pulso de la Nación (Cifras)"
+cifras:
+  - titulo: Soberanía Alimentaria
+    valor: "55%"
+    descripcion: Alimentos básicos importados.
+  - titulo: Acceso Digital
+    valor: "2.5 min"
+    descripcion: Tiempo de carga en zonas rurales.
+cacareos_titulo: "📢 Últimos Cacareos"
+cacareos_cantidad: 5
+cacareos_enlace: "Ver historial completo"

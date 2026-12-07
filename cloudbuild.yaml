@@ -6,6 +6,10 @@ steps:
     args:
       - -c
       - |
+        # ImageMagick prepara las imágenes de portada (ver _plugins/imagenes.rb).
+        # La imagen ruby:3.2 ya lo trae; si algún día falta, se instala aquí.
+        command -v convert >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq imagemagick) || true
+        export LANG=C.UTF-8
         gem install bundler
         bundle install
         bundle exec jekyll build

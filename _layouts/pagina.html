@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- comment -%}
+  Página armada por bloques. Cada elemento de `bloques` en el encabezado del archivo
+  tiene un `tipo` y se dibuja con _includes/bloque.html. Se editan desde el panel (Páginas).
+{%- endcomment -%}
+{% if page.titular or page.etiqueta or page.descripcion %}
+<div class="category-header">
+  {% if page.etiqueta %}<p class="section-label">{{ page.etiqueta }}</p>{% endif %}
+  <h1 class="category-title">{{ page.titular | default: page.title }}</h1>
+  {% if page.descripcion %}<p class="category-description">{{ page.descripcion }}</p>{% endif %}
+</div>
+
+<hr class="double-divider">
+{% endif %}
+
+<div class="main-article post-content pagina-bloques">
+  {% for bloque in page.bloques %}
+    {% include bloque.html bloque=bloque %}
+  {% endfor %}
+  {{ content }}
+</div>

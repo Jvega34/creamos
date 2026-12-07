@@ -12,6 +12,4 @@ image: /assets/img/social/a-mi-cucha-se-lo-debo-todo.jpg
 cover: /assets/img/posts/a-mi-cucha-se-lo-debo-todo.png
 ---
 
-![A Mi Cucha Se Lo Debo Todo]({{ site.baseurl }}/assets/img/posts/a-mi-cucha-se-lo-debo-todo.png)
-
-{% include comments.html %}
+![A Mi Cucha Se Lo Debo Todo](/assets/img/posts/a-mi-cucha-se-lo-debo-todo.png)

@@ -31,6 +31,9 @@ collections:
   notas: # Colección para Notas, Crónicas y Opinión
     output: true
     permalink: /notas/:title/
+  paginas: # Páginas fijas armadas por bloques (Quiénes somos y las que se creen desde el panel)
+    output: true
+    permalink: /:name/
 
 # 4. VALORES POR DEFECTO
 # `image` es la imagen que usan WhatsApp, Facebook, X, etc. en la previsualización
@@ -57,6 +60,11 @@ defaults:
       type: "notas"
     values:
       layout: "post"
+  - scope:
+      path: ""
+      type: "paginas"
+    values:
+      layout: "pagina"
 
 # 5. PLUGINS
 plugins:
@@ -73,3 +81,5 @@ exclude:
   - cloudbuild.yaml
   - firebase.json
   - node_modules
+  - .pages.yml
+  - README.md
