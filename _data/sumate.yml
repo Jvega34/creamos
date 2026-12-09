@@ -1,0 +1,27 @@
+titulo: "¡Súmate!"
+lema: "Creamos se hace entre muchas manos"
+texto: "Investigación, gráfica, tambores, cámara y calle. Elige por dónde quieres entrar y escríbenos."
+sello: "Lucha y corazón"
+foto: /assets/img/sumate-equipo.jpg
+equipos_titulo: "Elige por dónde entrar"
+equipos_texto: "Marca los equipos que te llaman. Puedes elegir varios, y si no sabes cuál, deja todo en blanco: lo vemos contigo."
+# Equipos: nombre y una frase sobre lo que hacen (la frase es opcional)
+equipos:
+  - nombre: Batucada
+    descripcion: "Tambores, ritmo y arengas para que la calle suene."
+  - nombre: Gráfica del Cambio
+    descripcion: "Carteles, ilustración y piezas para redes y paredes."
+  - nombre: Amaneciendo Producciones
+    descripcion: "Cámara, edición y sonido para contar lo que hacemos."
+  - nombre: Investigación Acción
+    descripcion: "Estudio y análisis para entender la realidad y transformarla."
+  - nombre: Comunicaciones
+    descripcion: "Textos, redes y voz pública de la organización."
+  - nombre: Equipo de Campaña
+    descripcion: ""
+  - nombre: Administrativo
+    descripcion: ""
+form_titulo: "Cuéntanos quién eres"
+form_nota: "Al enviar se abre WhatsApp con tu mensaje listo. Esta página no guarda tus datos."
+# Pasos de "Qué pasa después". La lista no aparece mientras esté vacía.
+pasos: []

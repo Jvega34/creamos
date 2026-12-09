@@ -1,0 +1,8 @@
+{%- assign c = include.doc -%}
+<a href="{{ c.url | relative_url }}" class="volante">
+  <span class="volante-num">{{ c.number }}</span>
+  <span class="volante-texto">
+    <span class="mono">{{ c.date | date: "%d/%m/%Y" }}{% if c.audio or c.audio_url %} · con audio{% endif %}</span>
+    <strong>{{ c.title }}</strong>
+  </span>
+</a>

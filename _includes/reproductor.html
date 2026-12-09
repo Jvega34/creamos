@@ -1,0 +1,22 @@
+{%- comment -%}
+  Reproductor de audio. Parámetros: src (obligatorio), titulo.
+  Sin JavaScript se ve el reproductor normal del navegador; con JavaScript, el de la onda.
+{%- endcomment -%}
+<div class="reproductor" data-reproductor>
+  <audio controls preload="metadata" src="{{ include.src | relative_url }}"></audio>
+  <div class="rp-interfaz">
+    <button type="button" class="rp-play" aria-label="Escuchar">
+      <svg class="ico-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="ico-pausa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <div class="rp-pista">
+      <div class="rp-cabeza">
+        <strong>{{ include.titulo | default: "Escúchalo" }}</strong>
+        <span class="mono rp-tiempo">0:00</span>
+      </div>
+      <div class="rp-onda" role="slider" tabindex="0" aria-label="Avance del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        {% for i in (1..56) %}{% assign a = i | times: 37 | modulo: 61 %}{% assign b = i | times: 17 | modulo: 29 %}<span style="height: {{ a | plus: b | plus: 18 | at_most: 100 }}%"></span>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

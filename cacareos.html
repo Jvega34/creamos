@@ -1,0 +1,58 @@
+---
+layout: default
+title: "Cacareos"
+permalink: /cacareos/
+ancho_completo: true
+description: "El boletín de Creamos: análisis rápido, temas diversos y formación popular. Para leer, escuchar y reenviar."
+---
+{% assign cacareos_ordenados = site.cacareos | sort: "date" | reverse %}
+{% assign ultimo = cacareos_ordenados | first %}
+<div class="contenedor"><div style="border-top: 4px solid #17101a"></div></div>
+<div class="contenedor cacareos-pagina">
+  <div class="portada-principal">
+    <h1 class="titulo-seccion"><span class="brocha">El gallo canta</span></h1>
+
+    {% if ultimo %}
+    {% assign audio = ultimo.audio_url | default: ultimo.audio %}
+    <article class="cacareo-destacado">
+      <div class="cd-cabeza">
+        <div class="cd-num">#{{ ultimo.number }}</div>
+        <div class="cd-titulo">
+          <div class="cd-meta">
+            <span class="etiqueta">★ El más reciente</span>
+            <span class="mono">{% include fecha.html fecha=ultimo.date %}</span>
+          </div>
+          <h2><a href="{{ ultimo.url | relative_url }}">{{ ultimo.title }}</a></h2>
+        </div>
+      </div>
+      <div class="cd-cuerpo">
+        {% if ultimo.description %}<p>{{ ultimo.description }}</p>{% endif %}
+        <div class="cd-botones">
+          <a class="boton" href="{{ ultimo.url | relative_url }}">Leer el cacareo →</a>
+          <a class="boton boton-claro" href="https://wa.me/?text={{ ultimo.title | append: ' ' | append: site.url | append: ultimo.url | url_encode }}" target="_blank" rel="noopener">Reenviar por WhatsApp</a>
+        </div>
+        {% if audio %}{% include reproductor.html src=audio titulo="Escúchalo mientras vas en el bus" %}{% endif %}
+      </div>
+    </article>
+    {% endif %}
+
+    <div class="tres-ideas">
+      <div><strong>Corto</strong><span>Un tema por boletín, dicho sin rodeos.</span></div>
+      <div><strong>Para el parche</strong><span>Hecho para reenviar al grupo, leer en voz alta o pegar en la cartelera.</span></div>
+      <div><strong>De ida y vuelta</strong><span>Palabra directa desde el territorio: lo que nos cuentas también cuenta.</span></div>
+    </div>
+  </div>
+
+  <aside class="portada-lateral">
+    <div class="bloque-lateral">
+      <div>
+        <h2>Cacareos anteriores</h2>
+        <span class="mono">Todo el archivo, del más nuevo al primero</span>
+      </div>
+    </div>
+    {% for c in cacareos_ordenados offset: 1 %}
+      {% include volante.html doc=c %}
+    {% endfor %}
+    {% include manda.html %}
+  </aside>
+</div>

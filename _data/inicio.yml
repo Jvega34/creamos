@@ -1,14 +1,25 @@
-entradas_titulo: "ÚLTIMAS ENTRADAS"
-entradas_cantidad: 3
-entradas_enlace: "Leer investigación completa"
-cifras_titulo: "Pulso de la Nación (Cifras)"
-cifras:
-  - titulo: Soberanía Alimentaria
-    valor: "55%"
-    descripcion: Alimentos básicos importados.
-  - titulo: Acceso Digital
-    valor: "2.5 min"
-    descripcion: Tiempo de carga en zonas rurales.
-cacareos_titulo: "📢 Últimos Cacareos"
+# Evento destacado bajo el menú. Se oculta si `activo` es false
+# o cuando pasa la fecha `hasta` (año-mes-día) y el sitio se vuelve a publicar.
+evento:
+  activo: true
+  etiqueta: "Próxima cita · 12 de diciembre · 4 pm a 6 pm"
+  titulo: "Con bombo y bandera al Pacto Histórico"
+  texto: "Acto de afiliación colectiva de Creamos. Nos vemos en el Monumento al Almirante Padilla y de ahí salimos en recorrido a la sede del partido."
+  imagen: /assets/img/eventos/afiliacion-colectiva-12-dic.jpg
+  boton_texto: "Quiero ir"
+  boton_url: /sumate/
+  hasta: "2026-12-12"
+entradas_titulo: "Últimas entradas"
+entradas_cantidad: 4
+entradas_enlace: "Leer entrada completa"
+cacareos_titulo: "Últimos cacareos"
+cacareos_bajada: "El boletín que canta claro"
 cacareos_cantidad: 5
-cacareos_enlace: "Ver historial completo"
+cacareos_enlace: "Ver todos los cacareos"
+# Cifras comparadas entre dos gobiernos. La franja no aparece mientras la lista esté vacía.
+cifras_titulo: "Pulso de la nación · antes y ahora"
+cifras_bajada: "La misma cifra bajo dos gobiernos, siempre con su fuente y su fecha."
+comparativas: []
+sumate_titulo: "¡Súmate!"
+sumate_texto: "Creamos se hace entre muchas manos: investigación, gráfica, batucada, producción y calle."
+sumate_boton: "Quiero participar"

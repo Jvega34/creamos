@@ -1,0 +1,8 @@
+{%- comment -%} Caja "¡Manda tu cacareo!". Solo aparece si hay un número de WhatsApp en _data/sitio.yml. {%- endcomment -%}
+{% if site.data.sitio.whatsapp %}
+<div class="manda">
+  <h2>{{ site.data.sitio.manda_titulo | default: "¡Manda tu cacareo!" }}</h2>
+  <p>{{ site.data.sitio.manda_texto }}</p>
+  <a class="boton boton-tinta" href="https://wa.me/{{ site.data.sitio.whatsapp }}?text={{ 'Hola, Creamos. Quiero mandar un cacareo: ' | url_encode }}" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+</div>
+{% endif %}

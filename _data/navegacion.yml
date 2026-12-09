@@ -13,3 +13,6 @@ menu:
     url: /sintesis-plan-de-gobierno/
   - titulo: Nosotros
     url: /quienes-somos
+  - titulo: "¡Súmate!"
+    url: /sumate/
+    destacado: true

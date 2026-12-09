@@ -29,6 +29,15 @@ media:
     extensions:
       - pdf
     rename: safe
+  - name: audios
+    label: Audios
+    input: assets/audio
+    output: /assets/audio
+    extensions:
+      - mp3
+      - m4a
+      - ogg
+    rename: safe
 
 settings:
   content:
@@ -236,6 +245,20 @@ content:
         label: Resumen
         description: Una o dos frases. Sale en los listados del sitio y en la vista previa del enlace en WhatsApp y redes.
         type: text
+      - name: audio
+        label: Audio del cacareo (opcional)
+        description: Archivo mp3 de pocos megas. Si existe, el cacareo muestra un reproductor.
+        type: file
+        options:
+          media: audios
+          extensions:
+            - mp3
+            - m4a
+            - ogg
+      - name: audio_url
+        label: O enlace a un audio alojado en otro sitio (opcional)
+        type: string
+        description: Dirección completa de un mp3 (https://…). Tiene prioridad sobre el archivo.
       - name: body
         label: Texto
         type: rich-text
@@ -469,41 +492,114 @@ content:
         type: file
         path: _data/inicio.yml
         fields:
+          - name: evento
+            label: Evento destacado (franja bajo el menú)
+            type: object
+            fields:
+              - name: activo
+                label: Mostrar el evento
+                type: boolean
+              - name: etiqueta
+                label: Etiqueta (fecha y hora)
+                type: string
+              - name: titulo
+                label: Titular
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+              - name: imagen
+                label: Cartel
+                type: image
+                options:
+                  media: imagenes
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+                  maxsize: 6MB
+              - name: boton_texto
+                label: Texto del botón
+                type: string
+              - name: boton_url
+                label: Enlace del botón
+                type: string
+                description: Por ejemplo /sumate/ o una dirección completa.
+              - name: hasta
+                label: Mostrar hasta el día
+                description: Pasada esta fecha el evento deja de mostrarse la próxima vez que se publique algo.
+                type: date
+                options:
+                  format: yyyy-MM-dd
           - name: entradas_titulo
             label: Título de la lista de entradas
             type: string
           - name: entradas_cantidad
-            label: Cuántas entradas mostrar
+            label: Cuántas entradas mostrar bajo la destacada
             type: number
           - name: entradas_enlace
-            label: Texto del enlace de cada entrada
+            label: Texto del botón de la entrada destacada
             type: string
-          - name: cifras_titulo
-            label: Título del recuadro de cifras
-            type: string
-          - name: cifras
-            label: Cifras de la portada
-            description: Si se borran todas, el recuadro desaparece.
-            type: object
-            list: true
-            fields:
-              - name: titulo
-                label: Qué mide
-                type: string
-              - name: valor
-                label: Cifra
-                type: string
-              - name: descripcion
-                label: Explicación corta
-                type: string
           - name: cacareos_titulo
             label: Título de la columna de cacareos
+            type: string
+          - name: cacareos_bajada
+            label: Frase bajo ese título
             type: string
           - name: cacareos_cantidad
             label: Cuántos cacareos mostrar
             type: number
           - name: cacareos_enlace
-            label: Texto del enlace al historial
+            label: Texto del enlace a todos los cacareos
+            type: string
+          - name: cifras_titulo
+            label: Título de la franja de cifras
+            type: string
+          - name: cifras_bajada
+            label: Frase junto a ese título
+            type: string
+          - name: comparativas
+            label: Cifras comparadas entre dos gobiernos
+            description: La franja solo aparece si hay al menos una. Cada cifra debe llevar su fuente.
+            type: object
+            list: true
+            fields:
+              - name: indicador
+                label: Qué se mide
+                type: string
+                required: true
+              - name: etiqueta_anterior
+                label: Etiqueta de la primera cifra
+                type: string
+                description: Si se deja vacío dice «Gobierno anterior».
+              - name: anterior
+                label: Cifra anterior
+                type: string
+                required: true
+              - name: etiqueta_actual
+                label: Etiqueta de la segunda cifra
+                type: string
+                description: Si se deja vacío dice «Gobierno actual».
+              - name: actual
+                label: Cifra actual
+                type: string
+                required: true
+              - name: fuente
+                label: Fuente y fecha de corte
+                type: string
+                required: true
+              - name: fuente_url
+                label: Enlace a la fuente
+                type: string
+          - name: sumate_titulo
+            label: 'Franja final: titular'
+            type: string
+          - name: sumate_texto
+            label: 'Franja final: texto'
+            type: text
+          - name: sumate_boton
+            label: 'Franja final: texto del botón'
             type: string
       - name: menu
         label: Menú
@@ -523,6 +619,9 @@ content:
                 label: Enlace
                 description: Por ejemplo /cacareos. Se deja vacío si el elemento solo despliega un submenú.
                 type: string
+              - name: destacado
+                label: Resaltar en color (como ¡Súmate!)
+                type: boolean
               - name: submenu
                 label: Submenú (opcional)
                 type: object
@@ -537,18 +636,95 @@ content:
                     type: string
                     required: true
       - name: textos
-        label: Lema y pie de página
+        label: Lema, cinta, sello y pie
         type: file
         path: _data/sitio.yml
         fields:
           - name: lema
-            label: Lema bajo el logo
+            label: Lema
             type: string
+          - name: cinta
+            label: Frases de la cinta amarilla que corre
+            type: string
+            list: true
+          - name: sello_1
+            label: Sello junto al logo, primera línea
+            type: string
+          - name: sello_2
+            label: Sello junto al logo, segunda línea
+            type: string
+          - name: whatsapp
+            label: WhatsApp que recibe los mensajes
+            type: string
+            description: Solo números, con el indicativo del país y sin el signo +. Lo usan «Súmate» y «Manda tu cacareo». Si se deja vacío, la caja «Manda tu cacareo» desaparece.
+          - name: manda_titulo
+            label: 'Caja «Manda tu cacareo»: título'
+            type: string
+          - name: manda_texto
+            label: 'Caja «Manda tu cacareo»: texto'
+            type: text
           - name: pie_derechos
             label: Pie de página, primera línea
-            description: El año se pone solo.
             type: string
+            description: El año se pone solo.
           - name: pie_frase
             label: Pie de página, frase final
             type: string
+      - name: sumate
+        label: Súmate
+        type: file
+        path: _data/sumate.yml
+        fields:
+          - name: titulo
+            label: Titular grande
+            type: string
+          - name: lema
+            label: Frase bajo el titular
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: sello
+            label: Sello sobre la foto
+            type: string
+          - name: foto
+            label: Foto
+            type: image
+            options:
+              media: imagenes
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+              maxsize: 6MB
+          - name: equipos_titulo
+            label: Título de la lista de equipos
+            type: string
+          - name: equipos_texto
+            label: Texto bajo ese título
+            type: text
+          - name: equipos
+            label: Equipos
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+                required: true
+              - name: descripcion
+                label: Qué hace, en una frase (opcional)
+                type: string
+          - name: form_titulo
+            label: Título del formulario
+            type: string
+          - name: form_nota
+            label: Nota bajo el botón
+            type: text
+          - name: pasos
+            label: Pasos de «Qué pasa después» (opcional)
+            description: Si no hay ninguno, el recuadro no aparece.
+            type: string
+            list: true
 

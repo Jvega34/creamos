@@ -1,3 +1,16 @@
 lema: "¡Creer, crear poder popular!"
+# Frases de la cinta amarilla que corre arriba de todo
+cinta:
+  - "¡Creer, crear poder popular!"
+  - "Lucha y corazón"
+  - "El gallo vuelve a cantar"
+# Sello junto al logo (dos líneas)
+sello_1: "Investigación · Acción"
+sello_2: "Soberanía y libertad"
+# WhatsApp que recibe los mensajes de "Súmate" y "Manda tu cacareo".
+# Solo números, con el indicativo del país y sin el signo +.
+whatsapp: "34637743660"
+manda_titulo: "¡Manda tu cacareo!"
+manda_texto: "¿Qué pasa en tu barrio o tu vereda? Cuéntalo por escrito o en nota de voz."
 pie_derechos: "Creamos - Soberanía y Libertad"
 pie_frase: "\"¡Que no se apague la esperanza. De nuevo amanece, y el gallo vuelve a cantar!\""

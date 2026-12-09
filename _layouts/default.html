@@ -1,53 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    {% include gtm_head.html %} <meta charset="UTF-8">
+    {% include gtm_head.html %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% seo %}
-    
+
     <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}?v=1">
     <link rel="apple-touch-icon" href="{{ '/favicon.png' | relative_url }}">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+
+    <link rel="preload" href="{{ '/assets/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-  {% include gtm_body.html %} <div class="site-container">
-    <div class="site-container">
-        <header class="main-header">
-            <a href="/">
-                <img src="/assets/img/fondoClaro.png" alt="Logo Creamos" class="header-logo">
-            </a>
-            <p class="tagline">{{ site.data.sitio.lema }}</p>
-        </header>
+  {% include gtm_body.html %}
 
-        <nav class="main-nav">
-            {%- comment -%} El menú se edita en _data/navegacion.yml (panel: Sitio > Menú). {%- endcomment -%}
-            {% for item in site.data.navegacion.menu %}
-            {% if item.submenu and item.submenu.size > 0 %}
-            <div class="dropdown">
-                <a href="{{ item.url | default: '#' }}" class="dropbtn">{{ item.titulo }} ▼</a>
-                <div class="dropdown-content">
-                    {% for sub in item.submenu %}
-                    <a href="{{ sub.url }}">{{ sub.titulo }}</a>
-                    {% endfor %}
-                </div>
-            </div>
-            {% else %}
-            <a href="{{ item.url }}">{{ item.titulo }}</a>
-            {% endif %}
-            {% endfor %}
-        </nav>
-
-        <main class="content-area">
-            {{ content }}
-        </main>
-
-        <footer class="main-footer">
-            <p>&copy; {{ site.time | date: "%Y" }} {{ site.data.sitio.pie_derechos }}</p>
-            <p style="font-family: 'Playfair Display', serif; font-style: italic;">{{ site.data.sitio.pie_frase }}</p>
-        </footer>
+  {%- comment -%} Cinta que corre: frases de _data/sitio.yml (panel: Sitio > Lema, cinta y pie). Se repite para que el bucle no tenga salto. {%- endcomment -%}
+  {% assign frases = site.data.sitio.cinta %}
+  {% if frases and frases.size > 0 %}
+  <div class="cinta">
+    <div class="cinta-pista">
+      {% for vuelta in (1..6) %}{% for frase in frases %}<span{% if vuelta > 1 %} aria-hidden="true"{% endif %}>★ {{ frase }}</span>{% endfor %}{% endfor %}
     </div>
+  </div>
+  {% endif %}
+
+  <header class="cabecera contenedor">
+    <a href="{{ '/' | relative_url }}" class="marca">
+      <img src="{{ '/assets/img/logo-creamos.png' | relative_url }}" alt="Creamos">
+      {% if site.data.sitio.sello_1 %}<span class="marca-sello">{{ site.data.sitio.sello_1 }}{% if site.data.sitio.sello_2 %}<br>{{ site.data.sitio.sello_2 }}{% endif %}</span>{% endif %}
+    </a>
+
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+    {%- comment -%} El menú se edita en _data/navegacion.yml (panel: Sitio > Menú). {%- endcomment -%}
+    {% assign aqui = page.url | append: '/' | replace: '//', '/' %}
+    <nav class="menu" id="menu-principal" aria-label="Principal">
+      {% for item in site.data.navegacion.menu %}
+        {% assign destino = item.url | append: '/' | replace: '//', '/' %}
+        {% if item.submenu and item.submenu.size > 0 %}
+          {% assign grupo_activo = false %}
+          {% for sub in item.submenu %}{% assign d = sub.url | append: '/' | replace: '//', '/' %}{% if aqui contains d and d != '/' %}{% assign grupo_activo = true %}{% endif %}{% endfor %}
+          <div class="menu-grupo{% if grupo_activo %} activo{% endif %}">
+            <button type="button" class="menu-desplegar" aria-expanded="false">{{ item.titulo }} ▾</button>
+            <div class="submenu">
+              {% for sub in item.submenu %}<a href="{{ sub.url | relative_url }}">{{ sub.titulo }}</a>{% endfor %}
+            </div>
+          </div>
+        {% else %}
+          {% assign es_activo = false %}
+          {% if destino == '/' %}{% if aqui == '/' %}{% assign es_activo = true %}{% endif %}{% elsif aqui contains destino %}{% assign es_activo = true %}{% endif %}
+          <a href="{{ item.url | relative_url }}" class="{% if item.destacado %}destacado{% elsif es_activo %}activo{% endif %}"{% if es_activo %} aria-current="page"{% endif %}>{% if item.destacado %}★ {% endif %}{{ item.titulo }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+
+  {% if page.ancho_completo %}
+  <main>{{ content }}</main>
+  {% else %}
+  <div class="contenedor"><div style="border-top: 4px solid #17101a"></div></div>
+  <main class="contenido contenedor">{{ content }}</main>
+  {% endif %}
+
+  <footer class="pie">
+    <p class="mono">&copy; {{ site.time | date: "%Y" }} {{ site.data.sitio.pie_derechos }}</p>
+    <p class="pie-frase">{{ site.data.sitio.pie_frase }}</p>
+  </footer>
+
+  <script src="{{ '/assets/js/sitio.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

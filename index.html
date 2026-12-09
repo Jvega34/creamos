@@ -1,0 +1,123 @@
+---
+layout: default
+title: Inicio
+ancho_completo: true
+---
+{%- comment -%}
+  Portada. Los textos, el evento y las cifras salen de _data/inicio.yml (panel: Sitio > Portada).
+{%- endcomment -%}
+{% assign inicio = site.data.inicio %}
+{% assign hoy = site.time | date: "%Y-%m-%d" %}
+
+{% assign ev = inicio.evento %}
+{% assign ev_visible = false %}
+{% if ev and ev.activo and ev.titulo %}{% assign ev_visible = true %}{% if ev.hasta and ev.hasta != "" %}{% assign limite = ev.hasta | date: "%Y-%m-%d" %}{% if limite < hoy %}{% assign ev_visible = false %}{% endif %}{% endif %}{% endif %}
+{% if ev_visible %}
+<section class="franja franja-degradado evento">
+  <div class="contenedor">
+    {% if ev.imagen %}<img class="evento-cartel" src="{{ ev.imagen | relative_url }}" alt="Cartel: {{ ev.titulo | escape }}">{% endif %}
+    <div class="evento-texto">
+      {% if ev.etiqueta %}<span class="etiqueta etiqueta-amarilla">{{ ev.etiqueta }}</span>{% endif %}
+      <h2>{{ ev.titulo }}</h2>
+      {% if ev.texto %}<p>{{ ev.texto }}</p>{% endif %}
+      <div class="evento-botones">
+        {% if ev.boton_texto and ev.boton_url %}<a class="boton" href="{{ ev.boton_url | relative_url }}">{{ ev.boton_texto }} →</a>{% endif %}
+        {% if ev.imagen %}<a class="boton boton-claro" href="{{ ev.imagen | relative_url }}" download>Descargar el cartel</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% else %}
+<div class="contenedor"><div style="border-top: 4px solid #17101a"></div></div>
+{% endif %}
+
+{% assign entradas = site.posts | concat: site.notas | sort: "date" | reverse %}
+{% assign principal = entradas | first %}
+<div class="contenedor portada">
+  <div class="portada-principal">
+    <h1 class="titulo-seccion"><span class="brocha">{{ inicio.entradas_titulo }}</span></h1>
+
+    {% if principal %}
+    {% assign foto = principal.image %}
+    <article class="destacada">
+      {% if foto %}{% unless foto contains "creamos-default" %}
+      <a class="destacada-foto" href="{{ principal.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ foto | relative_url }}" alt=""></a>
+      {% endunless %}{% endif %}
+      <div class="destacada-texto">
+        <span class="etiqueta">{% if principal.collection == "notas" %}Nota{% else %}{{ principal.category | default: "Coyuntura" | capitalize }}{% endif %} · {{ principal.date | date: "%d/%m/%Y" }}</span>
+        <h2><a href="{{ principal.url | relative_url }}">{{ principal.title }}</a></h2>
+        {% if principal.description %}<p>{{ principal.description | truncatewords: 40 }}</p>{% endif %}
+        {% if principal.author %}<span class="autor">Por {{ principal.author }}</span>{% endif %}
+        <a class="boton" href="{{ principal.url | relative_url }}">{{ inicio.entradas_enlace }} →</a>
+      </div>
+    </article>
+    {% endif %}
+
+    <div class="filtros" data-filtros>
+      <span class="mono">Ver:</span>
+      <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-filtro="coyuntura" aria-pressed="false">Coyuntura</button>
+      <button type="button" data-filtro="notas" aria-pressed="false">Notas</button>
+    </div>
+
+    {%- comment -%} Se cargan más tarjetas de las que se ven, para que cada filtro tenga qué mostrar. {%- endcomment -%}
+    <div class="tarjetas" data-tarjetas data-cantidad="{{ inicio.entradas_cantidad }}">
+      {% for doc in entradas limit: 25 %}{% unless forloop.first %}
+        {% include tarjeta.html doc=doc con_imagen=true oculta=forloop.index0 %}
+      {% endunless %}{% endfor %}
+    </div>
+
+    <div><a class="boton boton-claro" href="{{ '/coyuntura' | relative_url }}">Ver todas las publicaciones →</a></div>
+  </div>
+
+  <aside class="portada-lateral">
+    <div class="bloque-lateral">
+      <svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ffcc29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>
+      <div>
+        <h2>{{ inicio.cacareos_titulo }}</h2>
+        {% if inicio.cacareos_bajada %}<span class="mono">{{ inicio.cacareos_bajada }}</span>{% endif %}
+      </div>
+    </div>
+    {% assign cacareos_ordenados = site.cacareos | sort: "date" | reverse %}
+    {% for c in cacareos_ordenados limit: inicio.cacareos_cantidad %}
+      {% include volante.html doc=c %}
+    {% endfor %}
+    <a class="boton boton-claro boton-chico" href="{{ '/cacareos' | relative_url }}" style="align-self: flex-start">{{ inicio.cacareos_enlace }} →</a>
+    {% include manda.html %}
+  </aside>
+</div>
+
+{% if inicio.comparativas and inicio.comparativas.size > 0 %}
+<section class="franja franja-tinta pulso">
+  <div class="contenedor">
+    <div class="pulso-cabeza">
+      <h2>{{ inicio.cifras_titulo }}</h2>
+      {% if inicio.cifras_bajada %}<p>{{ inicio.cifras_bajada }}</p>{% endif %}
+    </div>
+    <div class="pulso-tarjetas">
+      {% for c in inicio.comparativas %}
+      <div class="comparativa">
+        <h3>{{ c.indicador }}</h3>
+        <div class="comparativa-pares">
+          <div class="par"><span class="mono">{{ c.etiqueta_anterior | default: "Gobierno anterior" }}</span><span class="valor">{{ c.anterior }}</span></div>
+          <div class="par par-actual"><span class="mono">{{ c.etiqueta_actual | default: "Gobierno actual" }}</span><span class="valor">{{ c.actual }}</span></div>
+        </div>
+        {% if c.fuente %}<span class="fuente">Fuente: {% if c.fuente_url %}<a href="{{ c.fuente_url }}" target="_blank" rel="noopener">{{ c.fuente }}</a>{% else %}{{ c.fuente }}{% endif %}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if inicio.sumate_titulo %}
+<section class="franja franja-morada sumate-franja">
+  <div class="contenedor">
+    <div>
+      <h2>{{ inicio.sumate_titulo }}</h2>
+      {% if inicio.sumate_texto %}<p>{{ inicio.sumate_texto }}</p>{% endif %}
+    </div>
+    <a class="boton" href="{{ '/sumate/' | relative_url }}" style="font-size: 28px; padding: 16px 28px 12px">{{ inicio.sumate_boton | default: "Quiero participar" }} →</a>
+  </div>
+</section>
+{% endif %}

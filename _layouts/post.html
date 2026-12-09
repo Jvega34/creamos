@@ -1,36 +1,43 @@
 ---
 layout: default
 ---
-<article class="post-container">
-  <header class="post-header">
-    <span class="post-category">{{ page.category | replace: "-", " " | capitalize }}</span>
-
-    <h1 class="main-headline">{{ page.title }}</h1>
-
-    <div class="post-tags" style="margin: 15px 0;">
-      {% for tag in page.tags %}
-        <a href="/temas#{{ tag | slugify }}" class="tag-link">#{{ tag }}</a>
-      {% endfor %}
+{%- if page.collection == "cacareos" -%}{%- assign tipo = "Cacareo #" | append: page.number -%}
+{%- elsif page.collection == "notas" -%}{%- assign tipo = "Nota" -%}
+{%- elsif page.category -%}{%- assign tipo = page.category | replace: "-", " " | capitalize -%}
+{%- else -%}{%- assign tipo = "" -%}{%- endif -%}
+{%- assign audio = page.audio_url | default: page.audio -%}
+<article class="articulo">
+  <header class="articulo-cabeza">
+    <div class="articulo-meta">
+      {% if tipo != "" %}<span class="sello">{{ tipo }}</span>{% endif %}
+      <span class="mono">{% if page.date %}{% include fecha.html fecha=page.date %}{% endif %}{% if page.author %} · Por {{ page.author }}{% endif %}</span>
     </div>
 
-    <div class="post-meta">
-      {% if page.author %}<span class="post-author">Por {{ page.author }}</span>{% endif %}
-      {{ page.date | date: "%e de %B, %Y" |
-        replace: "January", "Enero" | replace: "February", "Febrero" | replace: "March", "Marzo" |
-        replace: "April", "Abril" | replace: "May", "Mayo" | replace: "June", "Junio" |
-        replace: "July", "Julio" | replace: "August", "Agosto" | replace: "September", "Septiembre" |
-        replace: "October", "Octubre" | replace: "November", "Noviembre" | replace: "December", "Diciembre"
-      }}
-    </div>
+    <h1>{{ page.title }}</h1>
 
-    {%- comment -%} La imagen por defecto de _config.yml es solo para la previsualización en redes; no se muestra en la página. {%- endcomment -%}
-    {% assign featured = page.cover | default: page.image %}
-    {% if featured %}{% unless featured contains "creamos-default" %}
-      <img src="{{ featured | relative_url }}" alt="{{ page.title }}" class="featured-image">
-    {% endunless %}{% endif %}
+    {% if page.description %}<p class="entradilla">{{ page.description }}</p>{% endif %}
+
+    {% if page.tags and page.tags.size > 0 %}
+    <div class="temas">
+      {% for tag in page.tags %}<a href="{{ '/temas' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}
+    </div>
+    {% endif %}
   </header>
 
-  <hr class="double-divider">
+  {%- comment -%} La imagen por defecto de _config.yml es solo para la previsualización en redes; no se muestra en la página. {%- endcomment -%}
+  {% assign featured = page.cover | default: page.image %}
+  {% if featured %}{% unless featured contains "creamos-default" %}
+    <img src="{{ featured | relative_url }}" alt="{{ page.title | escape }}" class="articulo-portada">
+  {% endunless %}{% endif %}
+
+  {% if audio %}{% include reproductor.html src=audio titulo="Escúchalo" %}{% endif %}
+
+  <div class="compartir">
+    <span class="mono">Comparte:</span>
+    <a class="boton boton-chico" href="https://wa.me/?text={{ page.title | append: ' ' | append: site.url | append: page.url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="boton boton-chico boton-claro" data-copiar="{{ page.url | absolute_url }}">Copiar enlace</button>
+    <button type="button" class="boton boton-chico boton-claro" data-imprimir>{% if page.collection == "cacareos" %}Imprimir como volante{% else %}Imprimir{% endif %}</button>
+  </div>
 
   <div class="post-content main-article">
     {%- comment -%} El estilo propio de cada colección lo pone la plantilla, así el texto de la entrada es Markdown limpio y editable desde el panel. {%- endcomment -%}
@@ -43,7 +50,17 @@ layout: default
     {% endif %}
   </div>
 
-  <section class="post-comments" style="margin-top: 50px;">
+  {% if page.previous or page.next %}
+  <section class="sigue">
+    <h2 class="titulo-seccion"><span class="brocha">Sigue leyendo</span></h2>
+    <div class="tarjetas">
+      {% if page.next %}{% include tarjeta.html doc=page.next %}{% endif %}
+      {% if page.previous %}{% include tarjeta.html doc=page.previous %}{% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="post-comments">
     {% include comments.html %}
   </section>
 </article>

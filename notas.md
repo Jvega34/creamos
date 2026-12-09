@@ -14,28 +14,10 @@ permalink: /notas/
 
 <hr class="double-divider">
 
-<div class="analysis-feed">
-  {% assign entradas = site.notas | sort: 'date' | reverse %}
+{% assign entradas = site.notas | sort: 'date' | reverse %}
+<div class="tarjetas">
   {% for doc in entradas %}
-    <article class="feed-item">
-      <div class="feed-metadata">
-        <span class="feed-date">{{ doc.date | date: "%e de %B, %Y" | 
-          replace: "January", "Enero" | replace: "February", "Febrero" | replace: "March", "Marzo" | 
-          replace: "April", "Abril" | replace: "May", "Mayo" | replace: "June", "Junio" | 
-          replace: "July", "Julio" | replace: "August", "Agosto" | replace: "September", "Septiembre" | 
-          replace: "October", "Octubre" | replace: "November", "Noviembre" | replace: "December", "Diciembre" 
-        }}</span>
-      </div>
-      
-      <h2 class="feed-title">
-        <a href="{{ doc.url | relative_url }}">{{ doc.title }}</a>
-      </h2>
-      
-      <p class="feed-excerpt">{{ doc.description | default: doc.excerpt | strip_html | truncatewords: 35 }}</p>
-      
-      <a href="{{ doc.url | relative_url }}" class="read-more-link">Continuar leyendo →</a>
-    </article>
-    <hr class="light-divider">
+    {% include tarjeta.html doc=doc con_imagen=true %}
   {% else %}
     <p>Estamos preparando nuestras primeras crónicas. Vuelve pronto.</p>
   {% endfor %}

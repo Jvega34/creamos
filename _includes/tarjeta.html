@@ -1,0 +1,15 @@
+{%- comment -%} Tarjeta de una entrada. Parámetros: doc (obligatorio), con_imagen (true/false), oculta (posición en la portada; las que pasan del límite nacen ocultas). {%- endcomment -%}
+{%- assign d = include.doc -%}
+{%- if d.collection == "cacareos" -%}{%- assign tipo = "Cacareo #" | append: d.number -%}{%- assign grupo = "cacareos" -%}
+{%- elsif d.collection == "notas" -%}{%- assign tipo = "Nota" -%}{%- assign grupo = "notas" -%}
+{%- else -%}{%- assign tipo = d.category | default: "Coyuntura" | capitalize -%}{%- assign grupo = "coyuntura" -%}{%- endif -%}
+{%- assign foto = d.image -%}
+{%- assign con_foto = false -%}{%- if include.con_imagen and foto -%}{%- unless foto contains "creamos-default" -%}{%- assign con_foto = true -%}{%- endunless -%}{%- endif -%}
+<a href="{{ d.url | relative_url }}" class="tarjeta{% unless con_foto %} sin-foto{% endunless %}" data-tipo="{{ grupo }}"{% if include.oculta and include.oculta > site.data.inicio.entradas_cantidad %} hidden{% endif %}>
+  {% if con_foto %}<img class="tarjeta-foto" src="{{ foto | relative_url }}" alt="" loading="lazy">{% endif %}
+  <span class="tarjeta-texto">
+    <span class="mono">{{ tipo }} · {{ d.date | date: "%d/%m/%Y" }}</span>
+    <span class="tarjeta-titulo">{{ d.title }}</span>
+    {% if d.description %}<span class="tarjeta-resumen">{{ d.description | truncatewords: 26 }}</span>{% endif %}
+  </span>
+</a>
